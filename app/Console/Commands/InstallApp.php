@@ -15,11 +15,17 @@ class InstallApp extends Command
      */
     public function handle()
     {
+        $dbPath = config('database.connections.sqlite.database');
+
+        if (!file_exists($dbPath)) {
+            touch($dbPath);
+            $this->info('SQLite database created.');
+        }
         $this->info('Seeding raw customer table...');
         $this->call('db:seed', ['--class' => 'CustomerRawSeeder']);
 
         $this->info('Running migrations...');
-        $this->call('migrate');
+        $this->call('migrate', ['--force' => true]);
 
         $this->info('Normalizing customers...');
         $this->call('app:normalize-customers');
