@@ -42,19 +42,17 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-**5. Run migrations**
+**5. Run the install command** ← replaces the old migrate + normalize steps
 
 ```bash
-php artisan migrate
+php artisan app:install
 ```
 
-**6. Import and normalize customer data**
+This single command will:
 
-```bash
-php artisan app:normalize-customers
-```
-
-This command reads the `customers` table, validates each phone number against its country regex, and links each customer to its country.
+- Import the raw `customer` table and data from `database/customerSample.sql`
+- Run all migrations (`countries`, `sessions`, etc.)
+- Normalize customers by validating phone numbers and linking country records
 
 ---
 
