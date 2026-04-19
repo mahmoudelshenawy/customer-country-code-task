@@ -20,8 +20,8 @@
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/mahmoudelshenawy/countryCodeTask.git
-cd countryCodeTask
+git clone git remote add origin https://github.com/mahmoudelshenawy/customer-country-code-task.git
+cd customer-country-code-task
 ```
 
 **2. Install dependencies**
